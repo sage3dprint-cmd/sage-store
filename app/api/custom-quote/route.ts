@@ -122,14 +122,17 @@ File attached: ${attachment ? attachment.filename : "No file uploaded"}
       attachments: attachment ? [attachment] : [],
     });
 
-    if (error) {
-      console.error("Resend error:", error);
+if (error) {
+  console.error("Resend error:", JSON.stringify(error, null, 2));
 
-      return NextResponse.json(
-        { error: "Could not send your request. Please try again later." },
-        { status: 500 }
-      );
-    }
+  return NextResponse.json(
+    {
+      error: "Could not send your request.",
+      details: error.message,
+    },
+    { status: 500 }
+  );
+}
 
     return NextResponse.json({ success: true });
   } catch (error) {
