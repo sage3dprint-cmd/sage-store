@@ -208,12 +208,12 @@ const t = useTranslations("Cart");
                 	{t("shippingNote")}
               </p>
 
-              <button
-                disabled
-                className="mt-9 w-full cursor-not-allowed bg-[#263B20] px-6 py-5 text-[10px] tracking-[0.2em] text-white opacity-50"
-              >
-               {t("checkout")}
-              </button>
+              <Link
+  href={`/${locale}/checkout`}
+  className="mt-9 block w-full bg-[#263B20] px-6 py-5 text-center text-[10px] tracking-[0.2em] text-white transition hover:bg-[#49663A]"
+>
+  {t("checkout")}
+</Link>
 
               <p className="mt-4 text-center text-[10px] leading-5 text-[#68735F]">
                {t("checkoutInfo")}
