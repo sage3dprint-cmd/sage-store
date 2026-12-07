@@ -101,8 +101,8 @@ export async function POST(request: Request) {
     }
 
     const { error } = await resend.emails.send({
-      from: "SAGE Website <onboarding@resend.dev>",
-      to: ["delivered@resend.dev"],
+    from: "SAGE Website <contact@sage3d.si>",
+to: ["sage3dprint@gmail.com"],
       replyTo: email,
       subject: `New 3D Printing Quote Request – ${name}`,
       text: `
