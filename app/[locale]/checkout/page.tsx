@@ -1,12 +1,12 @@
 
 "use client";
+
 import { EUROPEAN_COUNTRIES } from "../../../lib/countries";
 import { useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useCart } from "../../context/CartContext";
 import Navigation from "../../components/Navigation";
-
 
 export default function CheckoutPage() {
   const locale = useLocale();
@@ -16,6 +16,8 @@ export default function CheckoutPage() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
+
+  const [emailError, setEmailError] = useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -86,18 +88,18 @@ export default function CheckoutPage() {
         {status === "success" ? (
           <div className="bg-white px-6 py-20 text-center">
             <h2 className="text-3xl font-light">
-           {t("successTitle")}
+              {t("successTitle")}
             </h2>
 
             <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#68735F]">
-          {t("successMessage")}
+              {t("successMessage")}
             </p>
 
             <Link
               href={`/${locale}/shop`}
               className="mt-8 inline-block bg-[#263B20] px-8 py-4 text-xs tracking-widest text-white"
             >
-           {t("continueShopping")}
+              {t("continueShopping")}
             </Link>
           </div>
         ) : items.length === 0 ? (
@@ -138,16 +140,32 @@ export default function CheckoutPage() {
 
                     <label className="text-xs text-[#68735F]">
                       {t("email")} *
+
                       <input
-  name="email"
-  type="email"
-  required
-  minLength={7}
-  maxLength={254}
-  autoComplete="email"
-  placeholder={t("emailPlaceholder")}
-  className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
-/>
+                        name="email"
+                        type="email"
+                        required
+                        minLength={7}
+                        maxLength={254}
+                        autoComplete="email"
+                        placeholder={t("emailPlaceholder")}
+                        aria-invalid={emailError}
+                        onInvalid={() => setEmailError(true)}
+                        onInput={(e) => {
+                          setEmailError(!e.currentTarget.validity.valid);
+                        }}
+                        className={`mt-2 w-full border bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20] ${
+                          emailError
+                            ? "border-red-500"
+                            : "border-[#D8D5C9]"
+                        }`}
+                      />
+
+                      {emailError && (
+                        <p role="alert" className="mt-2 text-xs text-red-600">
+                          Please enter a valid email address (example: name@email.com).
+                        </p>
+                      )}
                     </label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
@@ -211,24 +229,25 @@ export default function CheckoutPage() {
                     </label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
-  {t("country")} *
-  <select
-    name="country"
-    required
-    autoComplete="country-name"
-    defaultValue="Slovenia"
-    className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
-  >
-    <option value="" disabled>
-      {t("countryPlaceholder")}
-    </option>
-    {EUROPEAN_COUNTRIES.map((country) => (
-      <option key={country} value={country}>
-        {country}
-      </option>
-    ))}
-  </select>
-</label>
+                      {t("country")} *
+                      <select
+                        name="country"
+                        required
+                        autoComplete="country-name"
+                        defaultValue="Slovenia"
+                        className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
+                      >
+                        <option value="" disabled>
+                          {t("countryPlaceholder")}
+                        </option>
+
+                        {EUROPEAN_COUNTRIES.map((country) => (
+                          <option key={country} value={country}>
+                            {country}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
                       {t("notes")}
@@ -329,13 +348,13 @@ export default function CheckoutPage() {
                   className="mt-9 w-full bg-[#263B20] px-6 py-5 text-[10px] tracking-[0.2em] text-white transition hover:bg-[#49663A] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {status === "sending"
-  ? t("sending")
-  : t("placeOrder")}
+                    ? t("sending")
+                    : t("placeOrder")}
                 </button>
 
                 {status === "error" && (
                   <p role="alert" className="mt-4 text-center text-sm text-red-700">
-                  {t("errorMessage")}.
+                    {t("errorMessage")}.
                   </p>
                 )}
 
