@@ -6,14 +6,21 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import CartLink from "./CartLink";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Navigation() {
   const locale = useLocale();
+  const pathname = usePathname();
+
+const getLanguageHref = (newLocale: string) => {
+  const pathWithoutLocale = pathname.replace(/^\/(en|sl)(?=\/|$)/, "");
+  return `/${newLocale}${pathWithoutLocale}`;
+};
   const nav = useTranslations("Navigation");
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="relative flex items-center justify-between bg-[#F5F3EC] px-6 py-6 text-[#263B20] md:px-16">
+    <nav className="sticky top-0 z-[100] flex items-center justify-between bg-[#F5F3EC] px-6 py-6 text-[#263B20] shadow-sm md:px-16">
       <Link href={`/${locale}`} className="flex items-center gap-2">
   <Image
     src="/images/sage-symbol-transparent.png"
@@ -46,11 +53,11 @@ export default function Navigation() {
 
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 text-sm font-medium">
-          <Link href="/en" className={locale === "en" ? "font-bold underline" : "opacity-60"}>
+          <Link href={getLanguageHref("en")} className={locale === "en" ? "font-bold underline" : "opacity-60"}>
             EN
           </Link>
           <span>|</span>
-          <Link href="/sl" className={locale === "sl" ? "font-bold underline" : "opacity-60"}>
+         <Link href={getLanguageHref("sl")} className={locale === "sl" ? "font-bold underline" : "opacity-60"}>
             SI
           </Link>
         </div>

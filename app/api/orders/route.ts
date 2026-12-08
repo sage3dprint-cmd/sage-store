@@ -1,4 +1,4 @@
-
+import { EUROPEAN_COUNTRIES } from "../../../lib/countries";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { products } from "../../../lib/products";
@@ -40,7 +40,9 @@ export async function POST(request: Request) {
       typeof name !== "string" ||
       !name.trim() ||
       typeof email !== "string" ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      email.trim().length < 6 ||
+email.trim().length > 254 ||
+!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
       typeof phone !== "string" ||
       !phone.trim() ||
       typeof address !== "string" ||
@@ -49,8 +51,10 @@ export async function POST(request: Request) {
       !city.trim() ||
       typeof postalCode !== "string" ||
       !postalCode.trim() ||
-      typeof country !== "string" ||
-      !country.trim() ||
+     typeof country !== "string" ||
+!EUROPEAN_COUNTRIES.includes(
+  country.trim() as (typeof EUROPEAN_COUNTRIES)[number]
+) ||
       !Array.isArray(items) ||
       items.length === 0 ||
       items.length > 50 ||

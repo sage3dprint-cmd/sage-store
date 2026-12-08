@@ -1,11 +1,12 @@
 
 "use client";
-
+import { EUROPEAN_COUNTRIES } from "../../../lib/countries";
 import { useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useCart } from "../../context/CartContext";
 import Navigation from "../../components/Navigation";
+
 
 export default function CheckoutPage() {
   const locale = useLocale();
@@ -138,13 +139,15 @@ export default function CheckoutPage() {
                     <label className="text-xs text-[#68735F]">
                       {t("email")} *
                       <input
-                        name="email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        placeholder={t("emailPlaceholder")}
-                        className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
-                      />
+  name="email"
+  type="email"
+  required
+  minLength={7}
+  maxLength={254}
+  autoComplete="email"
+  placeholder={t("emailPlaceholder")}
+  className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
+/>
                     </label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
@@ -208,18 +211,24 @@ export default function CheckoutPage() {
                     </label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
-                      {t("country")} *
-                      <input
-                        name="country"
-                        type="text"
-                        required
-                        maxLength={100}
-                        autoComplete="country-name"
-                        placeholder={t("countryPlaceholder")}
-                        defaultValue="Slovenia"
-                        className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
-                      />
-                    </label>
+  {t("country")} *
+  <select
+    name="country"
+    required
+    autoComplete="country-name"
+    defaultValue="Slovenia"
+    className="mt-2 w-full border border-[#D8D5C9] bg-[#F5F3EC] px-4 py-4 text-sm text-[#263B20] outline-none focus:border-[#263B20]"
+  >
+    <option value="" disabled>
+      {t("countryPlaceholder")}
+    </option>
+    {EUROPEAN_COUNTRIES.map((country) => (
+      <option key={country} value={country}>
+        {country}
+      </option>
+    ))}
+  </select>
+</label>
 
                     <label className="text-xs text-[#68735F] sm:col-span-2">
                       {t("notes")}
